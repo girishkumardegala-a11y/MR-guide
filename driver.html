@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Driver Profiles</title>
+  <style>
+    body {
+      margin: 0;
+      font-family: Arial, sans-serif;
+      background: linear-gradient(to bottom, #f9f9f9, #e6e6e6);
+      display: flex;
+      justify-content: center;
+    }
+     .header {
+      text-align: center;
+      padding: 15px;
+      background: linear-gradient(90deg, #42a5f5, #478ed1);
+      color: white;
+      font-size: 20px;
+      font-weight: bold;
+      margin-bottom: 15px;
+    }
+
+    .container {
+      width: 340px;
+      height: 700px; /* 9:16 ratio */
+      border: 2px solid #ccc;
+      border-radius: 20px;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      background: linear-gradient(180deg, #f8f9fa, #e3f2fd);
+      box-shadow: 0 6px 18px rgba(0, 0, 0, 0.2);
+    }
+
+    .profile-card {
+      background: white;
+      border-radius: 15px;
+      box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+      padding: 25px;
+      margin-bottom: 20px;
+      display: flex;
+      align-items: center;
+      transition: transform 0.2s ease;
+      width: 280px;
+      justify-items: center;
+      height: 50px;
+      margin-left: 15px;
+    }
+
+    .profile-card:hover {
+      transform: scale(1.03);
+    }
+
+    .profile-pic {
+      width: 70px;
+      height: 70px;
+      border-radius: 50%;
+      object-fit: cover;
+      margin-right: 15px;
+      border: 2px solid #007bff;
+    }
+
+    .profile-info h3 {
+      margin: 0;
+      font-size: 18px;
+      color: #333;
+      
+    }
+
+    .profile-info p {
+      margin: 3px 0;
+      font-size: 14px;
+      color: #555;
+    }
+
+    .btn {
+      margin-top: 8px;
+      padding: 6px 12px;
+      border: none;
+      background: #c1e8f2;
+      color: rgb(19, 101, 139);
+      border-radius: 8px;
+      font-size: 13px;
+      cursor: pointer;
+      transition: background 0.2s ease;
+    }
+
+    .btn:hover {
+      background: #9ec8f5;
+    }
+  </style>
+</head>
+<body>
+  
+  <div class="container">
+    <div class="header">available Guide</div>
+    <!-- Driver 1 -->
+    <div class="profile-card">
+      <img src="C:\Users\DEGALA GIRISH KUMAR\.vscode\giri\basics.html\dpro.jpg" alt="Driver 1" class="profile-pic">
+      <div class="profile-info">
+        <h3>Hem kumar</h3>
+        <p>Experience: 5 years</p>
+        <p>Car: Toyota Innova</p>
+        <button class="btn">View Profile</button>
+      </div>
+    </div>
+
+    <!-- Driver 2 -->
+    <div class="profile-card">
+      <img src="C:\Users\DEGALA GIRISH KUMAR\.vscode\giri\basics.html\dpro.jpg" alt="Driver 2" class="profile-pic">
+      <div class="profile-info">
+        <h3>Dileep</h3>
+        <p>Experience: 3 years</p>
+        <p>Car: Swift Dzire</p>
+        <button class="btn">View Profile</button>
+      </div>
+    </div>
+
+    <!-- Driver 3 -->
+    <div class="profile-card">
+      <img src="C:\Users\DEGALA GIRISH KUMAR\.vscode\giri\basics.html\dpro.jpg" alt="Driver 3" class="profile-pic">
+      <div class="profile-info">
+        <h3>Yogi</h3>
+        <p>Experience: 7 years</p>
+        <p>Car: Hyundai Creta</p>
+        <button class="btn">View Profile</button>
+      </div>
+    </div>
+    <div class="profile-card">
+      <img src="C:\Users\DEGALA GIRISH KUMAR\.vscode\giri\basics.html\dpro.jpg" alt="Driver 3" class="profile-pic">
+      <div class="profile-info">
+        <h3>Giri yadav</h3>
+        <p>Experience: 7 years</p>
+        <p>Car: Mercedes Benz</p>
+        <button class="btn">View Profile</button>
+      </div>
+    </div>
+    <div class="profile-card">
+      <img src="C:\Users\DEGALA GIRISH KUMAR\.vscode\giri\basics.html\dpro.jpg" alt="Driver 3" class="profile-pic">
+      <div class="profile-info">
+        <h3>Akhil</h3>
+        <p>Experience: 7 years</p>
+        <p>Car: Audi</p>
+        <button class="btn">View Profile</button>
+      </div>
+    </div>
+  </div>
+</body>
+</html>

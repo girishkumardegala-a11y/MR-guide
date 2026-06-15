@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Travel Spots</title>
+  <style>
+    /* Reset */
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: 'Poppins', sans-serif;
+    }
+
+    body {
+      height: 100vh;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      
+    }
+
+    /* Mobile container (9:16 ratio) */
+    .mobile {
+      width: 360px;   /* standard mobile width */
+      height: 700px;  /* 9:16 ratio */
+      background: white;
+      border-radius: 25px;
+      box-shadow: 0 10px 25px rgba(0,0,0,0.3);
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      padding: 20px;
+    }
+
+    /* Header */
+    h2 {
+      text-align: left;
+      font-size: 22px;
+      font-weight: 600;
+      color: #333;
+      margin-bottom: 20px;
+    }
+
+    /* Flex column for options */
+    .spots {
+      display: flex;
+      flex-direction: column;
+      gap: 15px;
+      flex-grow: 1;
+    }
+
+    /* Each spot button */
+    .spot {
+       background: #f0f0f0;
+      border-radius: 12px;
+      padding: 15px 20px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 18px;
+      font-weight: 500;
+      color: #333;
+      cursor: pointer;
+      transition: all 0.3s ease;
+
+    }
+
+    /* Hover + active effect */
+    .spot:hover {
+      background: #707488;
+      color: white;
+      transform: translateX(5px) scale(1.02);
+      box-shadow: 0 6px 15px rgba(0,0,0,0.2);
+    }
+
+    .spot:active {
+      transform: scale(0.98);
+    }
+
+    /* Arrow symbol */
+    .arrow {
+      font-size: 20px;
+      transition: transform 0.3s;
+    }
+
+    .spot:hover .arrow {
+      transform: translateX(5px);
+    }
+    a{
+       text-decoration: none;
+    }
+
+  </style>
+</head>
+<body>
+  <div class="mobile">
+    <h2>Choose Location</h2>
+    <div class="spots">
+       <a href="driver.html">
+      <div class="spot">
+        Tirumala <span class="arrow">➔</span>
+        </div>
+      </a>
+      <a href="driver.html">
+      <div class="spot">
+        Tirupati <span class="arrow">➔</span>
+      </div>
+      </a>
+    </div>
+  </div>
+</body>
+</html>

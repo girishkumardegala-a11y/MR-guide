@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Tourist Spots</title>
+  <style>
+    /* Page container fixed in mobile ratio */
+    body {
+      margin: 0;
+      height: 100vh;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      background: linear-gradient(135deg, #e0f7fa, #e8eaf6);
+      font-family: Arial, sans-serif;
+    }
+
+    .mobile-container {
+      width: 360px;
+      height: 740px; /* 9:16 ratio */
+      border: 2px solid #ccc;
+      border-radius: 20px;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      background: linear-gradient(180deg, #f8f9fa, #e3f2fd);
+      box-shadow: 0 6px 18px rgba(0, 0, 0, 0.2);
+    }
+
+    .header {
+      text-align: center;
+      padding: 15px;
+      background: linear-gradient(90deg, #42a5f5, #478ed1);
+      color: white;
+      font-size: 20px;
+      font-weight: bold;
+    }
+
+    .scroll-content {
+      flex: 1;
+      overflow-y: auto;
+      padding: 15px;
+    }
+
+    .card {
+      background: white;
+      border-radius: 15px;
+      margin-bottom: 20px;
+      padding: 10px;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+      transition: transform 0.3s, box-shadow 0.3s;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+    }
+
+    .card:hover {
+      transform: translateY(-6px);
+      box-shadow: 0 6px 16px rgba(0,0,0,0.2);
+    }
+
+    .card img {
+      width: 100%;
+      height: 180px;
+      border-radius: 12px;
+      object-fit: cover;
+    }
+
+    .info {
+      margin-top: 10px;
+      font-size: 14px;
+      text-align: justify;
+      color: #333;
+    }
+
+    .read-more {
+      margin-top: 8px;
+      color: #1976d2;
+      font-weight: bold;
+      cursor: pointer;
+      transition: color 0.3s;
+      text-align: right;
+      width: 100%;
+    }
+
+    .read-more:hover {
+      color: #0d47a1;
+    }
+  </style>
+</head>
+<body>
+  <div class="mobile-container">
+    <div class="header">Tourist Spots</div>
+    <div class="scroll-content">
+      <div class="card">
+        <img src="C:\Users\DEGALA GIRISH KUMAR\.vscode\giri\basics.html\japali.jpg" alt="Tourist Spot 1">
+        <H1>Japali</H1>
+        <div class="info">This is a beautiful tourist spot known for its scenic views and cultural importance...</div>
+        <div class="read-more">Read more</div>
+      </div>
+
+      <div class="card">
+        <img src="C:\Users\DEGALA GIRISH KUMAR\.vscode\giri\basics.html\akasa.jpg" alt="Tourist Spot 2">
+        <H1>Akasa Ganga</H1>
+        <div class="info">Another amazing place to visit with rich history and breathtaking landscapes...</div>
+        <div class="read-more">Read more</div>
+      </div>
+
+      <div class="card">
+        <img src="C:\Users\DEGALA GIRISH KUMAR\.vscode\giri\basics.html\silathoara.jpg" alt="Tourist Spot 3">
+        <H1>Silathoranam</H1>
+        <div class="info">Perfect destination for nature lovers and adventure seekers...</div>
+        <div class="read-more">Read more</div>
+      </div>
+      <div class="card">
+        <img src="C:\Users\DEGALA GIRISH KUMAR\.vscode\giri\basics.html\srivari pushkarini.jpg" alt="Tourist Spot 1">
+        <h1>Srivari Pushkarini</h1>
+        <div class="info">This is a beautiful tourist spot known for its scenic views and cultural importance...</div>
+        <div class="read-more">Read more</div>
+      </div>
+      <div class="card">
+        <img src="C:\Users\DEGALA GIRISH KUMAR\.vscode\giri\basics.html\thumburu theertham.jpg" alt="Tourist Spot 1">
+        <h1>Thumburu Theertham</h1>
+        <div class="info">This is a beautiful tourist spot known for its scenic views and cultural importance...</div>
+        <div class="read-more">Read more</div>
+      </div>
+      <div class="card">
+        <img src="C:\Users\DEGALA GIRISH KUMAR\.vscode\giri\basics.html\gogarbham.jpg" alt="Tourist Spot 1">
+        <h1>Gogarbham Dam Park</h1>
+        <div class="info">This is a beautiful tourist spot known for its scenic views and cultural importance...</div>
+        <div class="read-more">Read more</div>
+      </div>
+    </div>
+  </div>
+</body>
+</html>
