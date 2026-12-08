@@ -1,0 +1,93 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Mr.Guide — AI Trip Scheduler</title>
+<style>
+:root{--blue:#3b82f6;--blue2:#60a5fa;--ink:#172033;--muted:#64748b;--line:#e2e8f0}
+*{box-sizing:border-box}body{margin:0;font-family:Inter,system-ui,-apple-system,"Segoe UI",Arial,sans-serif;background:linear-gradient(180deg,#eff6ff,#f8fafc 280px);color:var(--ink)}
+header{max-width:1100px;margin:auto;padding:24px 22px;display:flex;align-items:center;justify-content:space-between;gap:16px}
+.brand{font-weight:800;font-size:21px;color:#1d4ed8;text-decoration:none}.back{color:#2563eb;text-decoration:none;font-weight:650}
+main{max-width:1100px;margin:8px auto 60px;padding:0 22px}
+.hero{margin:12px 0 24px}.eyebrow{color:#2563eb;font-size:12px;font-weight:800;letter-spacing:1.5px;text-transform:uppercase}
+h1{font-size:clamp(28px,4vw,40px);margin:8px 0}.sub{color:var(--muted);margin:0;line-height:1.6}
+.layout{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(300px,.95fr);gap:22px;align-items:start}
+.panel{background:#fff;border:1px solid var(--line);border-radius:20px;padding:24px;box-shadow:0 10px 28px rgba(15,23,42,.05)}
+.panel h2{font-size:19px;margin:0 0 5px}.hint{font-size:13px;color:var(--muted);margin:0 0 20px}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:15px}.field{display:flex;flex-direction:column;gap:7px}.field.full{grid-column:1/-1}
+label{font-size:13px;font-weight:700;color:#334155}
+input,select,textarea{width:100%;border:1px solid #cbd5e1;border-radius:11px;padding:12px 13px;font:inherit;font-size:14px;color:var(--ink);background:#fff;outline:none}
+input:focus,select:focus,textarea:focus{border-color:var(--blue);box-shadow:0 0 0 3px rgba(59,130,246,.13)}
+.interests{display:flex;flex-wrap:wrap;gap:8px}.chip{display:flex;align-items:center;gap:6px;border:1px solid var(--line);border-radius:30px;padding:8px 11px;font-size:13px;color:#475569;background:#fff}.chip input{width:auto;accent-color:var(--blue)}
+.primary{width:100%;margin-top:20px;border:0;border-radius:12px;padding:14px 18px;background:linear-gradient(110deg,var(--blue),var(--blue2));color:#fff;font-weight:800;font-size:15px;cursor:pointer;box-shadow:0 8px 18px rgba(59,130,246,.2)}
+.primary:disabled{opacity:.65;cursor:wait}.note{font-size:12px;color:#64748b;line-height:1.5;margin:12px 0 0}
+.preview{background:linear-gradient(150deg,#eff6ff,#fff 65%)}.preview-icon{width:54px;height:54px;border-radius:16px;background:#dbeafe;display:grid;place-items:center;font-size:26px;margin-bottom:16px}
+.preview ul{padding-left:19px;color:#475569;line-height:1.9;font-size:14px}.badge{display:inline-block;background:#dbeafe;color:#1d4ed8;border-radius:20px;padding:6px 10px;font-size:11px;font-weight:800}
+#result{display:none;margin-top:22px}.result-head{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}.day{border-top:1px solid var(--line);padding:16px 0}.day h3{margin:0 0 7px;font-size:16px}.day p{margin:0;color:#475569;line-height:1.65;font-size:14px;white-space:pre-wrap}
+.error{color:#b91c1c;font-size:13px;margin-top:12px;display:none}.loading{color:#1d4ed8;font-size:13px;margin-top:12px;display:none}
+@media(max-width:800px){.layout{grid-template-columns:1fr}}@media(max-width:520px){header{padding:18px}.grid{grid-template-columns:1fr}.field.full{grid-column:auto}.panel{padding:19px}main{padding:0 14px}}
+</style>
+</head>
+<body>
+<header><a class="brand" href="index.html">Mr.Guide</a><a class="back" href="index.html">← Back to home</a></header>
+<main>
+<section class="hero"><div class="eyebrow">Plan smarter · Travel better</div><h1>Your AI Trip Scheduler ✈️</h1><p class="sub">Tell us what your ideal trip looks like. Mr.Guide will create a personalized day-wise travel plan.</p></section>
+<div class="layout">
+<section class="panel">
+<h2>Trip details</h2><p class="hint">Add a few details to personalize your itinerary.</p>
+<form id="tripForm">
+<div class="grid">
+<div class="field"><label for="from">Starting location</label><input id="from" name="from" placeholder="e.g. Tirupati" maxlength="100" required></div>
+<div class="field"><label for="destination">Destination</label><input id="destination" name="destination" placeholder="e.g. Kerala" maxlength="100" required></div>
+<div class="field"><label for="start">Start date</label><input id="start" name="start" type="date" required></div>
+<div class="field"><label for="end">End date</label><input id="end" name="end" type="date" required></div>
+<div class="field"><label for="travellers">Travellers</label><select id="travellers" name="travellers"><option>1</option><option selected>2</option><option>3</option><option>4</option><option>5</option><option>6</option></select></div>
+<div class="field"><label for="budget">Budget per person (₹)</label><input id="budget" name="budget" type="number" min="1" max="10000000" placeholder="e.g. 10000" required></div>
+<div class="field full"><label for="transport">Preferred transport</label><select id="transport" name="transport"><option value="Any">Suggest the best option</option><option>Bus</option><option>Train</option><option>Flight</option><option>Car</option></select></div>
+<div class="field full"><label>Travel interests</label><div class="interests">
+<label class="chip"><input type="checkbox" name="interests" value="Nature"> Nature</label><label class="chip"><input type="checkbox" name="interests" value="Temples"> Temples</label><label class="chip"><input type="checkbox" name="interests" value="Beaches"> Beaches</label><label class="chip"><input type="checkbox" name="interests" value="Adventure"> Adventure</label><label class="chip"><input type="checkbox" name="interests" value="History"> History</label><label class="chip"><input type="checkbox" name="interests" value="Food"> Food</label><label class="chip"><input type="checkbox" name="interests" value="Shopping"> Shopping</label>
+</div></div>
+<div class="field full"><label for="notes">Anything else? (optional)</label><textarea id="notes" name="notes" rows="3" maxlength="500" placeholder="e.g. Prefer relaxed travel and family-friendly places"></textarea></div>
+</div>
+<button class="primary" id="generateBtn" type="submit">✨ Generate My Trip</button>
+<p class="loading" id="loading">Gemini is preparing your itinerary. This may take a few seconds…</p>
+<p class="error" id="error" role="alert"></p>
+<p class="note">AI suggestions are estimates, not live bookings. Verify opening hours, prices, routes and availability before travelling.</p>
+</form>
+</section>
+<aside class="panel preview"><div class="preview-icon">🗺️</div><span class="badge">YOUR PERSONAL TRAVEL ASSISTANT</span><h2 style="margin-top:14px">A trip that fits you</h2><p class="sub">Your itinerary can include:</p><ul><li>Day-wise sightseeing schedule</li><li>Places matched to your interests</li><li>Food and stay suggestions</li><li>Travel and local transport ideas</li><li>Estimated budget breakdown</li></ul><p class="note">Generated with Google Gemini AI through a protected Node.js backend.</p></aside>
+</div>
+<section class="panel" id="result"><div class="result-head"><div><span class="badge">YOUR ITINERARY</span><h2 id="resultTitle" style="margin:10px 0 4px">Your trip plan</h2><p class="hint" id="resultSummary"></p></div></div><div id="itinerary"></div></section>
+</main>
+<script>
+const form=document.getElementById('tripForm');
+const start=document.getElementById('start'), end=document.getElementById('end');
+const now=new Date();const localDate=new Date(now.getTime()-now.getTimezoneOffset()*60000).toISOString().slice(0,10);
+start.min=localDate;end.min=localDate;
+start.addEventListener('change',()=>{end.min=start.value;if(end.value&&end.value<start.value)end.value=start.value;});
+function showItinerary(data){
+ document.getElementById('resultTitle').textContent=data.title||'Your trip plan';
+ document.getElementById('resultSummary').textContent=data.summary||'A suggested itinerary based on your preferences.';
+ const box=document.getElementById('itinerary');box.replaceChildren();
+ (data.days||[]).forEach((day,i)=>{const article=document.createElement('article');article.className='day';const h=document.createElement('h3');h.textContent=day.title||`Day ${i+1}`;const p=document.createElement('p');p.textContent=day.description||'';article.append(h,p);box.append(article);});
+ document.getElementById('result').style.display='block';document.getElementById('result').scrollIntoView({behavior:'smooth'});
+}
+form.addEventListener('submit',async(e)=>{
+ e.preventDefault();
+ const error=document.getElementById('error'),loading=document.getElementById('loading');
+ error.style.display='none';loading.style.display='none';
+ if(end.value<start.value){error.textContent='End date must be on or after the start date.';error.style.display='block';return;}
+ const fd=new FormData(form);
+ const payload={from:fd.get('from'),destination:fd.get('destination'),startDate:fd.get('start'),endDate:fd.get('end'),travellers:fd.get('travellers'),budgetPerPerson:fd.get('budget'),transport:fd.get('transport'),interests:fd.getAll('interests'),notes:fd.get('notes')};
+ const btn=document.getElementById('generateBtn');btn.disabled=true;btn.textContent='Creating your trip...';loading.style.display='block';
+ try{
+   const response=await fetch('/api/generate-trip',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(payload)});
+   const data=await response.json().catch(()=>({}));
+   if(!response.ok)throw new Error(data.error||'Unable to generate your itinerary. Please try again.');
+   showItinerary(data);
+ }catch(err){error.textContent=err.message||'Unable to generate the trip. Please try again.';error.style.display='block';}
+ finally{btn.disabled=false;btn.textContent='✨ Generate My Trip';loading.style.display='none';}
+});
+</script>
+</body>
+</html>
